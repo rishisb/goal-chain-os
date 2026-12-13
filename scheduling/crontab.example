@@ -1,0 +1,16 @@
+# goal-chain-os — example crontab. Times are your machine's local time.
+# Install with: crontab -e   then paste these lines, and fix the path.
+# cron needs the full path to `claude`. Find it with: which claude
+PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin
+REPO=$HOME/goal-chain-os
+
+# Morning briefing, Monday–Friday at 07:30
+30 7 * * 1-5  $REPO/scheduling/run-routine.sh morning-briefing
+# Monday email, Mondays at 07:45
+45 7 * * 1    $REPO/scheduling/run-routine.sh monday-email
+# Evening journal draft, Monday–Friday at 17:30
+30 17 * * 1-5 $REPO/scheduling/run-routine.sh evening-journal
+# Friday reflection draft, Fridays at 16:00
+0 16 * * 5    $REPO/scheduling/run-routine.sh friday-reflection
+# Sunday planning draft, Sundays at 17:00
+0 17 * * 0    $REPO/scheduling/run-routine.sh sunday-planning
