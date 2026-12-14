@@ -2,7 +2,9 @@
 
 **A plain-text personal operating system for Claude Code.** It links every task you do today to a goal you set for the year. It also runs five routines for you: a morning briefing, an evening journal, a Friday reflection, a Sunday plan and a Monday update email to your manager.
 
-Everything is Markdown in three folders. There is no app, no database and no account. Clone the repo, replace the sample entries with your own, and open the folder in Claude Code.
+Everything is Markdown in three folders. There is no app, no database and no account.
+
+**To set it up, download the repo and tell your Claude: "Set up the goal-chain-os folder for me."** Claude reads [`SETUP.md`](SETUP.md), asks you four questions, and does the rest.
 
 ---
 
@@ -103,33 +105,35 @@ Tasks get one of three tags:
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code).
+You need a Claude that can read and write files on your computer, such as Claude Code or the Claude desktop app with folder access.
+
+**1. Download the repo.** Clone it, or use **Code → Download ZIP** on GitHub and unzip it.
 
 ```bash
 git clone https://github.com/rishisb/goal-chain-os.git ~/goal-chain-os
-cd ~/goal-chain-os
-claude
 ```
 
-Then make it yours. This takes about 30 minutes, and you only do it once.
+**2. Point your Claude at the folder and say:**
 
-1. **Fill in `context/me/profile.md`.** Add your role, your manager, your time zone and how you like answers written.
-2. **Rewrite the goal ladder.** Start with `continuous-learning/outcomes/yearly.md`, then the current quarter and month. Keep the ID format (`Y-1`, `Q1-1`, `M-1`). Every goal below yearly needs a `→` parent.
-3. **Replace or delete the sample entries.** Every sample file starts with a `SAMPLE` banner. You can delete the sample journal entries, the sample week and the sample project.
-4. **Add one person** to `context/people/` (start with your manager) and a few terms to `context/glossary.md`.
-5. **Run a routine** to check the setup: type `/morning-briefing` in Claude Code.
+> Set up the goal-chain-os folder for me.
 
-### Running the routines
+That's it. Claude follows [`SETUP.md`](SETUP.md), which takes about 10 minutes:
 
-**By hand.** Type the slash command in Claude Code from inside the repo:
+1. It asks four questions: who you are, your time zone, your big goals this year, and how you want the routines to reach you.
+2. It moves the sample files into `examples/`, so you start clean but can still look at a filled-in week.
+3. It writes your profile and drafts your goal ladder (year → quarter → month). You check it and edit it.
+4. It schedules the routines with whatever scheduler your setup has, or tells you if it can't.
+5. It runs your first morning briefing to prove everything works.
 
-```
-/morning-briefing   /evening-journal   /friday-reflection   /sunday-planning   /monday-email
-```
+If you open a session in the folder before setup, Claude offers to run setup first.
 
-**At session start.** `CLAUDE.md` tells Claude to check the day and time when you open a session and offer the right routine. You don't have to remember which one is due.
+### How the routines reach you
 
-**On a schedule.** `scheduling/` holds a cron example, a macOS launchd example and a small wrapper script. A scheduled run prepares the draft while you're away. Then it leaves a note in `continuous-learning/tasks/pending.md`, and your next session asks you to confirm it. See [`scheduling/README.md`](scheduling/README.md).
+You pick one during setup. You can change it later by telling Claude "change my schedule."
+
+- **In session (works everywhere).** When you open a session, Claude checks the day and offers the routine that's due. You can also type the commands yourself: `/morning-briefing`, `/evening-journal`, `/friday-reflection`, `/sunday-planning`, `/monday-email`.
+- **Scheduled.** Routines run while you're away and leave drafts. Your next session asks you to confirm them.
+- **Scheduled plus email.** Same as scheduled, and drafts also land in your inbox, if your Claude has an email tool connected. Nothing is ever sent without you.
 
 ---
 
@@ -139,12 +143,12 @@ These are the changes people make most often after forking. Each one stays insid
 
 | You want to… | Change this |
 |---|---|
-| Change the times or days a routine is offered | The schedule table in `CLAUDE.md`, and your cron or launchd times |
+| Change the times or days a routine runs | Tell Claude "change my schedule." It updates the scheduler and the `## Schedule` section of your profile. |
 | Rename the task tags, or add a fourth tag | `routines/morning-briefing/SKILL.md`, step 4 |
 | Add a lane or area tag to each task (like "Hiring" or "Writing") | Add a list to `context/me/profile.md`. Then tell the morning briefing and Friday reflection to tag with it. |
 | Change the journal questions | `routines/evening-journal/SKILL.md`, step 2 |
 | Change the Monday email format, or send it to someone besides your manager | `routines/monday-email/SKILL.md` for the format. `context/me/profile.md` for the recipient. |
-| Send the morning briefing to your inbox | Set `email_briefing: yes` in your profile and connect an email connector in Claude (Gmail or Outlook). The routine then saves a draft addressed to you. |
+| Get drafts in your inbox | Connect any email tool to your Claude. Then tell it "switch my delivery to scheduled plus email." |
 | Pull tickets from Jira, Linear or GitHub Issues into the morning list | Connect the tracker in Claude and add a step to `routines/morning-briefing/SKILL.md` that lists your open tickets and links each one to a weekly goal |
 | Pull meeting notes or calendar events into the evening journal | Connect a calendar or notes tool and add a read step to `routines/evening-journal/SKILL.md` |
 | Add a monthly or quarterly review | Copy `routines/friday-reflection/` and point it at the month's or quarter's files. Add a matching file in `.claude/commands/`. |
@@ -200,9 +204,10 @@ goal-chain-os/
 └── scheduling/
     ├── README.md
     ├── run-routine.sh
-    ├── crontab.example
-    └── com.goalchainos.morning-briefing.plist.example
+    └── crontab.example
 ```
+
+Setup adds an `examples/` folder holding the sample files.
 
 ## Privacy
 

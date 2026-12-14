@@ -14,7 +14,8 @@ The five routines live in `routines/<name>/SKILL.md`. Each slash command in `.cl
 
 Do these in order, at the start of every session opened in this folder.
 
-1. **Read `context/me/profile.md`.** It sets the user's name, role, manager, time zone, workdays and writing preferences. If it still contains `SAMPLE`, say so once: "Your profile still has sample values. Fill in `context/me/profile.md` when you have 5 minutes." Then continue.
+0. **First run?** If `context/me/profile.md` doesn't say `setup: done`, offer setup before anything else: "This system isn't set up yet. Want me to set it up now? It takes about 10 minutes." If they say yes, read `SETUP.md` and follow it. Skip the rest of this list until setup is done.
+1. **Read `context/me/profile.md`.** It sets the user's name, role, manager, time zone, workdays, writing preferences and delivery choice.
 2. **Get the date and local time.** Take the date from the system context if one is given. Get the time of day with `date` in the profile's time zone.
 3. **Check `continuous-learning/tasks/pending.md`.** If a scheduled run left a draft there, show it first and ask the user to confirm or edit it.
 4. **Offer the routine that's due**, using the schedule below. Offer it once, then wait. Never run a routine the user didn't ask for, apart from the drafts a schedule already prepared.

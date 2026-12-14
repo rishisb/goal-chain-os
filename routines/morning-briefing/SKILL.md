@@ -99,7 +99,7 @@ Week nn   GREEN | YELLOW | RED  [reason]
 ```
 
 ## Step 7 — Optional email to self
-If the profile says `email_briefing: yes` and an email connector (Gmail or Outlook) is available, create an email **draft** to the user. Use the subject `Today — YYYY-MM-DD` and put the list in the body. Never send it. If no connector is available, say so in one line and continue.
+If the profile says `delivery: scheduled+email` and you have an email tool, create an email **draft** to the user. Use the subject `Today — YYYY-MM-DD` and put the list in the body. Never send it. If you have no email tool, say so in one line and continue.
 
 ## Unattended runs
 If no one is there to answer, skip Step 5's questions. Save with `status: draft`. Add `- YYYY-MM-DD HH:MM — morning-briefing — continuous-learning/tasks/today.md` to `continuous-learning/tasks/pending.md`.

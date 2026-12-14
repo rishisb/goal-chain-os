@@ -22,12 +22,17 @@ Move from senior individual contributor to a product leadership role within two 
 - No filler words like "great question" or "comprehensive."
 
 ## Routine settings
-- **email_briefing:** no
-  Set to `yes` to have the morning briefing saved as an email draft to yourself. This needs a Gmail or Outlook connector in Claude.
+- **setup:** not done
+- **delivery:** session
+  `session` = Claude offers what's due when you open a session. `scheduled` = drafts are prepared on a schedule. `scheduled+email` = drafts are also sent to your inbox as email drafts (needs an email tool connected to your Claude).
 - **monday_email_to:** manager
   Who the Monday email goes to: `manager`, or a file name in `context/people/`.
 - **monday_email_project:** sample-project
   The folder in `projects/` where Monday email drafts are saved.
+
+## Schedule
+Setup writes what it installed here: which scheduler, which routines, what times. Then it can be changed or removed later.
+- none yet
 
 ## Areas (optional)
 Tags for the kind of work a task is. Delete this section if you don't want them.

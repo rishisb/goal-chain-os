@@ -61,7 +61,7 @@ Show it and ask: **"Anything to change before I save?"**
 ## Step 4 — Save and hand off
 Save to the output path. Create the folders if they don't exist.
 
-If an email connector (Gmail or Outlook) is available, offer to create a **draft** in the user's mailbox addressed to the recipient. Never send it. Once the user says they've sent it, set `status: sent` in the file.
+If you have an email tool, offer to create a **draft** in the user's mailbox addressed to the recipient. Never send it. Once the user says they've sent it, set `status: sent` in the file.
 
 ## Unattended runs
 Save with `status: draft`. Add a line to `continuous-learning/tasks/pending.md`. Don't create a mailbox draft.
